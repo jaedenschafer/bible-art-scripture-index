@@ -1,8 +1,16 @@
 # Bible Art Scripture Index
 
-Open data connecting biblical artworks with the Scripture passages they depict.
-The dataset is free to download, copy, adapt, and use in websites, study tools,
-research projects, and visualizations.
+[![Dataset release](https://img.shields.io/github/v/release/jaedenschafer/bible-art-scripture-index?label=dataset)](https://github.com/jaedenschafer/bible-art-scripture-index/releases/latest)
+[![Validation](https://github.com/jaedenschafer/bible-art-scripture-index/actions/workflows/validate.yml/badge.svg)](https://github.com/jaedenschafer/bible-art-scripture-index/actions/workflows/validate.yml)
+[![License: CC0 1.0](https://img.shields.io/badge/data%20license-CC0%201.0-blue.svg)](LICENSE)
+
+A free CC0 **Bible art dataset** connecting biblical paintings, drawings,
+prints, and other artworks with the Scripture passages they depict. Download it
+for Bible apps, study tools, digital-humanities research, visualizations, or AI
+systems that need structured Christian art metadata.
+
+**[Browse the dataset landing page](https://jaedenschafer.github.io/bible-art-scripture-index/)**
+or download the [latest GitHub release](https://github.com/jaedenschafer/bible-art-scripture-index/releases/latest).
 
 Version 1.0.0 contains:
 
@@ -28,6 +36,12 @@ Most projects should use these two files:
 Join them on `artwork_slug`. JSONL equivalents are provided for programs and
 data pipelines. A ready-to-query SQLite database and a ZIP containing all data
 files are attached to each [GitHub release](https://github.com/jaedenschafer/bible-art-scripture-index/releases).
+
+Machine and AI clients can begin with [`llms.txt`](llms.txt),
+[`datapackage.json`](datapackage.json), or the Schema.org
+[`dataset.jsonld`](dataset.jsonld). These identify the preferred files, joins,
+semantics, formats, downloads, and licensing boundary without requiring a live
+API.
 
 ```sql
 SELECT
@@ -59,6 +73,11 @@ referential integrity, rights eligibility, source hosts, file consistency, and
 the absence of application-hosted URLs and secrets. These checks passed **40 of
 40** for version 1.0.0. Interpretive decisions can still be improved, so
 evidence-backed corrections are welcome.
+
+If you searched for a database of Bible paintings by chapter or verse, use
+`verified-mappings` as the index and `artworks` as the catalog. The collection
+includes paintings as well as drawings, engravings, prints, and other biblical
+artworks, so “artwork” is the more accurate umbrella term.
 
 See [METHODOLOGY.md](METHODOLOGY.md), [QUALITY_REPORT.md](QUALITY_REPORT.md),
 and [reports/validation-results.json](reports/validation-results.json) for the

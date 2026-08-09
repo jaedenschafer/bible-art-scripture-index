@@ -3,14 +3,34 @@
   "version": "1.0.0",
   "private": true,
   "description": "Open data linking public-domain biblical artworks to scripture passages.",
+  "homepage": "https://jaedenschafer.github.io/bible-art-scripture-index/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jaedenschafer/bible-art-scripture-index.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jaedenschafer/bible-art-scripture-index/issues"
+  },
+  "keywords": [
+    "bible-art",
+    "biblical-art",
+    "biblical-paintings",
+    "christian-art",
+    "scripture",
+    "open-data",
+    "public-domain",
+    "digital-humanities",
+    "dataset"
+  ],
   "type": "module",
   "scripts": {
     "build:data": "node scripts/build-release.mjs",
     "build:sqlite": "node scripts/build-sqlite.mjs",
     "build:dist": "node scripts/build-distribution.mjs",
     "validate": "node scripts/validate.mjs",
+    "validate:discovery": "node scripts/validate-discovery.mjs",
     "validate:report": "node scripts/validate.mjs --report reports/validation-results.json",
-    "test": "npm run validate"
+    "test": "npm run validate && npm run validate:discovery"
   },
   "license": "CC0-1.0",
   "engines": {

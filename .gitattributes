@@ -1,0 +1,4 @@
+data/*.csv linguist-generated=true
+data/*.jsonl linguist-generated=true
+reference/*.json linguist-generated=true
+reports/*.json linguist-generated=true
