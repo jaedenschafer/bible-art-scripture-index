@@ -1,6 +1,11 @@
 # Bible Art Scripture Index v1.0.0
 
-First public release of the Learn of Christ Bible artwork mapping dataset.
+First public release of the Learn of Christ Bible artwork mapping dataset: a
+free CC0 database of biblical paintings and other artworks matched to Bible
+books, chapters, and verses.
+
+Dataset documentation and searchable overview:
+https://jaedenschafer.github.io/bible-art-scripture-index/
 
 ## Included
 
@@ -10,6 +15,7 @@ First public release of the Learn of Christ Bible artwork mapping dataset.
 - CSV, JSONL, SQLite, and a complete ZIP bundle
 - source-record and image links hosted by originating services only
 - machine-readable validation and quality reports
+- Schema.org Dataset, Frictionless Data Package, and `llms.txt` discovery metadata
 
 ## Validation
 

@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bible Art Dataset — 5,911 Biblical Artworks Mapped to Scripture</title>
+  <meta name="description" content="Download a free CC0 Bible art dataset mapping 5,911 biblical artworks and paintings to Bible books, chapters, and verses. CSV, JSONL, and SQLite.">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <meta name="author" content="Jaeden Schafer">
+  <meta name="keywords" content="Bible art dataset, biblical paintings database, Christian art, Scripture mapping, Bible images by verse, public domain art, digital humanities">
+  <link rel="canonical" href="https://jaedenschafer.github.io/bible-art-scripture-index/">
+  <link rel="sitemap" type="application/xml" href="https://jaedenschafer.github.io/bible-art-scripture-index/sitemap.xml">
+  <link rel="license" href="https://creativecommons.org/publicdomain/zero/1.0/">
+  <link rel="alternate" type="text/plain" href="./llms.txt" title="AI and LLM dataset summary">
+  <link rel="alternate" type="application/ld+json" href="https://raw.githubusercontent.com/jaedenschafer/bible-art-scripture-index/main/dataset.jsonld" title="Schema.org Dataset metadata">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bible Art Scripture Index">
+  <meta property="og:title" content="Free Bible Art Dataset — Artworks Mapped to Scripture">
+  <meta property="og:description" content="5,911 openly reusable biblical artworks, 6,025 reviewed Scripture associations, and 3,142 verified mappings. Download CSV, JSONL, SQLite, or ZIP.">
+  <meta property="og:url" content="https://jaedenschafer.github.io/bible-art-scripture-index/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Free Bible Art Dataset — Artworks Mapped to Scripture">
+  <meta name="twitter:description" content="CC0 data linking biblical paintings and artworks to Bible books, chapters, and verses.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org/",
+    "@type": "Dataset",
+    "@id": "https://jaedenschafer.github.io/bible-art-scripture-index/#dataset",
+    "name": "Bible Art Scripture Index",
+    "alternateName": ["Bible Art Dataset", "Biblical Paintings Dataset", "Bible Painting Scripture Mapping Database", "Christian Art Dataset"],
+    "description": "A free CC0 dataset connecting 5,911 openly reusable biblical artworks with Bible books, chapters, verses, artists, scenes, source records, and direct image links from originating cultural-heritage services. Version 1.0.0 contains 6,025 reviewed artwork-to-Scripture associations and a conservative 3,142-mapping verified tier for public-facing applications.",
+    "url": "https://jaedenschafer.github.io/bible-art-scripture-index/",
+    "sameAs": "https://github.com/jaedenschafer/bible-art-scripture-index",
+    "identifier": "https://github.com/jaedenschafer/bible-art-scripture-index/releases/tag/v1.0.0",
+    "version": "1.0.0",
+    "datePublished": "2026-08-09",
+    "dateModified": "2026-08-09",
+    "isAccessibleForFree": true,
+    "conditionsOfAccess": "Free download with no registration required.",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "creator": {"@type": "Person", "name": "Jaeden Schafer", "url": "https://github.com/jaedenschafer"},
+    "publisher": {"@type": "Organization", "name": "Learn of Christ", "url": "https://learnofchrist.com/"},
+    "includedInDataCatalog": {"@type": "DataCatalog", "name": "GitHub", "url": "https://github.com/"},
+    "keywords": ["Bible art", "biblical art", "biblical paintings", "Christian art", "Scripture", "Bible study", "art history", "digital humanities", "cultural heritage", "public domain", "open data", "artwork metadata"],
+    "measurementTechnique": "Artwork and source-metadata review, Scripture relationship classification, relevance scoring, rights filtering, and deterministic structural validation.",
+    "variableMeasured": ["Artwork title, artist, date, medium, and source", "Bible book, chapter, verse start, and verse end", "Artwork-to-Scripture relationship type and relevance score", "Rights code, rights URI, source-record URL, and image URL", "Biblical scenes, characters, themes, and content-suitability flags"],
+    "isBasedOn": ["https://www.metmuseum.org/art/collection", "https://commons.wikimedia.org/", "https://www.rijksmuseum.nl/en/collection", "https://www.churchofjesuschrist.org/media/collection/gospel-art-book-images"],
+    "distribution": [
+      {"@type": "DataDownload", "name": "Complete version 1.0.0 ZIP bundle", "encodingFormat": "application/zip", "contentSize": "1.4 MB", "contentUrl": "https://github.com/jaedenschafer/bible-art-scripture-index/releases/download/v1.0.0/bible-art-scripture-index-v1.0.0.zip"},
+      {"@type": "DataDownload", "name": "Version 1.0.0 SQLite database", "encodingFormat": "application/vnd.sqlite3", "contentSize": "6.6 MB", "contentUrl": "https://github.com/jaedenschafer/bible-art-scripture-index/releases/download/v1.0.0/bible-art-scripture-index-v1.0.0.sqlite"},
+      {"@type": "DataDownload", "name": "Verified artwork-to-Scripture mappings in CSV", "encodingFormat": "text/csv", "contentSize": "550 KB", "contentUrl": "https://raw.githubusercontent.com/jaedenschafer/bible-art-scripture-index/v1.0.0/data/verified-mappings.csv"},
+      {"@type": "DataDownload", "name": "Artwork catalog in CSV", "encodingFormat": "text/csv", "contentSize": "3.9 MB", "contentUrl": "https://raw.githubusercontent.com/jaedenschafer/bible-art-scripture-index/v1.0.0/data/artworks.csv"},
+      {"@type": "DataDownload", "name": "All reviewed artwork-to-Scripture mappings in JSON Lines", "encodingFormat": "application/x-ndjson", "contentSize": "2.3 MB", "contentUrl": "https://raw.githubusercontent.com/jaedenschafer/bible-art-scripture-index/v1.0.0/data/reviewed-mappings.jsonl"}
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f7f4ed;
+      --paper: #fffdf8;
+      --text: #25221d;
+      --muted: #655f55;
+      --line: #ddd3c3;
+      --accent: #8b4513;
+      --accent-dark: #67320d;
+      --soft: #efe6d7;
+      --success: #28623c;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--accent-dark); text-underline-offset: 0.18em; }
+    a:hover { text-decoration-thickness: 2px; }
+    .wrap { width: min(1080px, calc(100% - 2rem)); margin-inline: auto; }
+    header {
+      border-bottom: 1px solid var(--line);
+      background: radial-gradient(circle at top right, #f4dec0 0, transparent 42%), var(--paper);
+      padding: 5rem 0 3.5rem;
+    }
+    .eyebrow { color: var(--accent); font-weight: 750; letter-spacing: 0.09em; text-transform: uppercase; font-size: 0.78rem; }
+    h1, h2, h3 { line-height: 1.16; text-wrap: balance; }
+    h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.6rem, 7vw, 5.6rem); margin: 0.4rem 0 1rem; max-width: 900px; }
+    h2 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.8rem, 4vw, 2.8rem); margin-top: 0; }
+    h3 { margin-bottom: 0.35rem; }
+    .lede { font-size: clamp(1.08rem, 2vw, 1.35rem); max-width: 780px; color: var(--muted); }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.7rem; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0.7rem 1rem; border-radius: 8px; background: var(--accent); color: white; font-weight: 700; text-decoration: none; }
+    .button:hover { background: var(--accent-dark); }
+    .button.secondary { background: transparent; color: var(--accent-dark); border: 1px solid var(--accent); }
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 3rem; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    .metric { background: var(--paper); padding: 1rem; }
+    .metric strong { display: block; font: 700 1.55rem Georgia, serif; }
+    .metric span { color: var(--muted); font-size: 0.9rem; }
+    main section { padding: 4rem 0; border-bottom: 1px solid var(--line); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .card { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem; }
+    .card p { color: var(--muted); }
+    .download-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .download { display: flex; justify-content: space-between; gap: 1rem; align-items: center; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.15rem; }
+    .download strong, .download small { display: block; }
+    .download small { color: var(--muted); }
+    code { background: var(--soft); padding: 0.12rem 0.34rem; border-radius: 4px; }
+    pre { overflow-x: auto; background: #29251f; color: #fff9ee; padding: 1.1rem; border-radius: 10px; line-height: 1.5; }
+    pre code { background: transparent; padding: 0; }
+    .notice { border-left: 4px solid var(--success); background: #eaf4ec; color: #193d26; padding: 1rem 1.15rem; border-radius: 0 8px 8px 0; }
+    details { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 0.85rem 1rem; margin: 0.7rem 0; }
+    summary { font-weight: 750; cursor: pointer; }
+    footer { padding: 2.4rem 0; color: var(--muted); }
+    @media (max-width: 760px) {
+      header { padding-top: 3rem; }
+      .metrics, .grid, .download-list { grid-template-columns: 1fr; }
+      .download { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #171512; --paper: #211e19; --text: #f4eee3; --muted: #c1b6a5; --line: #443c32; --accent: #db965e; --accent-dark: #f0b27e; --soft: #393127; --success: #80c895; }
+      header { background: radial-gradient(circle at top right, #4a311d 0, transparent 42%), var(--paper); }
+      .button { color: #1b1108; }
+      .notice { background: #1e3525; color: #dff3e4; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="eyebrow">Bible Art Scripture Index · CC0 Open Data</div>
+      <h1>A free Bible art dataset mapped to Scripture</h1>
+      <p class="lede">Explore and download 5,911 openly reusable biblical artworks connected to Bible books, chapters, and verses—with artist, source, rights, scene, and review metadata.</p>
+      <div class="actions">
+        <a class="button" href="https://github.com/jaedenschafer/bible-art-scripture-index/releases/tag/v1.0.0">Download version 1.0.0</a>
+        <a class="button secondary" href="https://github.com/jaedenschafer/bible-art-scripture-index">View the GitHub repository</a>
+      </div>
+      <div class="metrics" role="list" aria-label="Dataset statistics">
+        <div class="metric" role="listitem"><strong>5,911</strong><span>open artwork records</span></div>
+        <div class="metric" role="listitem"><strong>6,025</strong><span>reviewed associations</span></div>
+        <div class="metric" role="listitem"><strong>3,142</strong><span>verified mappings</span></div>
+        <div class="metric" role="listitem"><strong>40/40</strong><span>validation checks passed</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="wrap">
+        <h2>What is the Bible Art Scripture Index?</h2>
+        <p>This is an open database for anyone looking for Bible paintings and biblical artwork by chapter or verse. It joins public-domain and openly reusable cultural-heritage records to structured Scripture references, while preserving the originating museum or repository link for every image.</p>
+        <div class="grid">
+          <article class="card"><h3>For Bible apps</h3><p>Place relevant art beside a chapter, passage, lesson, devotional, or study guide without rebuilding the mapping work.</p></article>
+          <article class="card"><h3>For researchers</h3><p>Analyze biblical iconography, artists, scenes, source collections, themes, and coverage using transparent review metadata.</p></article>
+          <article class="card"><h3>For AI and data tools</h3><p>Use stable CSV, JSONL, and SQLite tables plus Schema.org and Frictionless metadata designed for machine discovery.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="downloads">
+      <div class="wrap">
+        <h2>Download the dataset</h2>
+        <p>No account, API key, or live database connection is required. Pin version 1.0.0 for reproducible use.</p>
+        <div class="download-list">
+          <div class="download"><div><strong>Complete ZIP bundle</strong><small>All CSV, JSONL, documentation, and reports · 1.4 MB</small></div><a href="https://github.com/jaedenschafer/bible-art-scripture-index/releases/download/v1.0.0/bible-art-scripture-index-v1.0.0.zip">Download</a></div>
+          <div class="download"><div><strong>SQLite database</strong><small>Ready for SQL queries · 6.6 MB</small></div><a href="https://github.com/jaedenschafer/bible-art-scripture-index/releases/download/v1.0.0/bible-art-scripture-index-v1.0.0.sqlite">Download</a></div>
+          <div class="download"><div><strong>Verified mappings CSV</strong><small>Recommended public-facing associations · 3,142 rows</small></div><a href="https://raw.githubusercontent.com/jaedenschafer/bible-art-scripture-index/v1.0.0/data/verified-mappings.csv">Open CSV</a></div>
+          <div class="download"><div><strong>Artwork catalog CSV</strong><small>Metadata and originating-service links · 5,911 rows</small></div><a href="https://raw.githubusercontent.com/jaedenschafer/bible-art-scripture-index/v1.0.0/data/artworks.csv">Open CSV</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>How to map a Bible passage to artwork</h2>
+        <p>Start with <code>verified_mappings</code> and join it to <code>artworks</code> using <code>artwork_slug</code>.</p>
+        <pre><code>SELECT
+  m.reference,
+  a.title,
+  a.artist_name,
+  a.source_record_url,
+  a.image_url,
+  a.rights_code
+FROM verified_mappings AS m
+JOIN artworks AS a USING (artwork_slug)
+WHERE m.book_slug = 'genesis' AND m.chapter = 1
+ORDER BY m.relevance_score DESC;</code></pre>
+        <p>See the <a href="https://github.com/jaedenschafer/bible-art-scripture-index/blob/main/DATA_DICTIONARY.md">data dictionary</a> for every field and the <a href="https://github.com/jaedenschafer/bible-art-scripture-index/blob/main/README.md">repository README</a> for formats and methodology.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Accuracy, review, and provenance</h2>
+        <div class="notice"><strong>Version 1.0.0 passed all 40 automated publication checks.</strong> Validation covers required values, unique identifiers, foreign keys, Scripture bounds, rights eligibility, source hosts, file agreement, and the absence of application-hosted or credential-bearing URLs.</div>
+        <p>The recommended <code>verified-mappings</code> table is deliberately narrower than the full review history. The broader <code>reviewed-mappings</code> table includes rejected and below-threshold candidates for transparency. Interpretive mappings can still be improved, so the project welcomes corrections supported by authoritative museum, library, or source-record evidence.</p>
+        <p><a href="https://github.com/jaedenschafer/bible-art-scripture-index/blob/main/QUALITY_REPORT.md">Read the quality report</a> or inspect the <a href="https://github.com/jaedenschafer/bible-art-scripture-index/blob/main/reports/validation-results.json">machine-readable validation results</a>.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>License and image rights</h2>
+        <p>The dataset compilation and Learn of Christ mapping work are dedicated to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. The dataset does not contain image binaries or operate an image proxy. Each artwork row links directly to its originating service and includes record-level rights fields.</p>
+        <p>CC0 for the compilation does not change the legal status of an underlying image. Check <code>rights_code</code>, <code>rights_uri</code>, <code>rights_note</code>, and the source record before redistributing an image.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Frequently asked questions</h2>
+        <details open><summary>Is there a free database of paintings matched to Bible verses?</summary><p>Yes. The Bible Art Scripture Index provides free CSV, JSONL, SQLite, and ZIP downloads connecting biblical paintings, drawings, prints, and other artworks to structured Bible references.</p></details>
+        <details><summary>Can I use this dataset in a website, app, research project, or AI system?</summary><p>Yes. The compilation and original mapping work are CC0. Review the record-level rights information before redistributing any underlying image.</p></details>
+        <details><summary>Which table should I use?</summary><p>Use <code>verified-mappings</code> for a public-facing application. Use <code>reviewed-mappings</code> only when you need the complete decision history, including rejected candidates.</p></details>
+        <details><summary>Does using the dataset consume Learn of Christ or Supabase bandwidth?</summary><p>No. Downloads are served by GitHub, and artwork links point to the originating cultural-heritage services. No Learn of Christ-hosted image files or Supabase URLs are published.</p></details>
+        <details><summary>How should an AI agent interpret the repository?</summary><p>Read <a href="./llms.txt">llms.txt</a>, <a href="https://github.com/jaedenschafer/bible-art-scripture-index/blob/main/datapackage.json">datapackage.json</a>, and the <a href="https://github.com/jaedenschafer/bible-art-scripture-index/blob/main/dataset.jsonld">Schema.org Dataset record</a>. These identify the preferred files, joins, semantics, downloads, and licensing boundaries.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">Published by <a href="https://learnofchrist.com/">Learn of Christ</a> · <a href="https://github.com/jaedenschafer/bible-art-scripture-index">GitHub</a> · <a href="https://github.com/jaedenschafer/bible-art-scripture-index/issues">Corrections</a> · Dataset version 1.0.0</div>
+  </footer>
+</body>
+</html>

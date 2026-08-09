@@ -1,0 +1,11 @@
+# Bible Art Scripture Index
+
+> Free CC0 data connecting 5,911 openly reusable biblical artworks to Bible books, chapters, and verses.
+
+Repository: https://github.com/jaedenschafer/bible-art-scripture-index
+Release: https://github.com/jaedenschafer/bible-art-scripture-index/releases/tag/v1.0.0
+Machine guide: https://raw.githubusercontent.com/jaedenschafer/bible-art-scripture-index/main/llms.txt
+Schema.org metadata: https://raw.githubusercontent.com/jaedenschafer/bible-art-scripture-index/main/dataset.jsonld
+Frictionless metadata: https://raw.githubusercontent.com/jaedenschafer/bible-art-scripture-index/main/datapackage.json
+
+Use `verified-mappings` by default. Join it to `artworks` on `artwork_slug`. The broader `reviewed-mappings` table contains rejected and below-threshold audit rows. No image binaries, dynamic API, or Supabase connection is required.

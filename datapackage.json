@@ -1,0 +1,126 @@
+{
+  "profile": "tabular-data-package",
+  "name": "bible-art-scripture-index",
+  "title": "Bible Art Scripture Index",
+  "description": "CC0 open data connecting biblical artworks with Bible books, chapters, and verses.",
+  "homepage": "https://jaedenschafer.github.io/bible-art-scripture-index/",
+  "id": "https://github.com/jaedenschafer/bible-art-scripture-index/releases/tag/v1.0.0",
+  "version": "1.0.0",
+  "created": "2026-08-09",
+  "licenses": [
+    {
+      "name": "CC0-1.0",
+      "path": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "title": "Creative Commons Zero v1.0 Universal"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "Jaeden Schafer",
+      "path": "https://github.com/jaedenschafer",
+      "role": "author"
+    },
+    {
+      "title": "Learn of Christ",
+      "path": "https://learnofchrist.com/",
+      "role": "publisher"
+    }
+  ],
+  "keywords": [
+    "Bible art",
+    "biblical paintings",
+    "Christian art",
+    "Scripture mapping",
+    "art history",
+    "digital humanities",
+    "public domain",
+    "open data"
+  ],
+  "resources": [
+    {
+      "name": "artworks",
+      "title": "Open biblical artworks",
+      "path": "data/artworks.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 3872363,
+      "schema": {
+        "primaryKey": "artwork_slug",
+        "fields": [
+          {"name": "artwork_slug", "type": "string", "constraints": {"required": true, "unique": true}},
+          {"name": "title", "type": "string", "constraints": {"required": true}},
+          {"name": "artist_slug", "type": "string"},
+          {"name": "artist_name", "type": "string"},
+          {"name": "year", "type": "integer"},
+          {"name": "medium", "type": "string"},
+          {"name": "source", "type": "string", "constraints": {"required": true}},
+          {"name": "source_record_url", "type": "string", "format": "uri", "constraints": {"required": true}},
+          {"name": "image_url", "type": "string", "format": "uri", "constraints": {"required": true}},
+          {"name": "source_host", "type": "string"},
+          {"name": "image_host", "type": "string"},
+          {"name": "external_id", "type": "string", "constraints": {"required": true}},
+          {"name": "rights_code", "type": "string", "constraints": {"required": true}},
+          {"name": "rights_uri", "type": "string", "format": "uri", "constraints": {"required": true}},
+          {"name": "rights_note", "type": "string"},
+          {"name": "width", "type": "integer"},
+          {"name": "height", "type": "integer"},
+          {"name": "era", "type": "string"},
+          {"name": "biblical_characters", "type": "string", "description": "Pipe-delimited values in CSV."},
+          {"name": "biblical_themes", "type": "string", "description": "Pipe-delimited values in CSV."},
+          {"name": "tags", "type": "string", "description": "Pipe-delimited values in CSV."},
+          {"name": "scene_slugs", "type": "string", "description": "Pipe-delimited values in CSV."},
+          {"name": "fame_score", "type": "integer"},
+          {"name": "suitable_for_children", "type": "boolean"},
+          {"name": "content_flags", "type": "string", "description": "Pipe-delimited values in CSV."},
+          {"name": "reviewed_mapping_count", "type": "integer"},
+          {"name": "verified_mapping_count", "type": "integer"}
+        ]
+      }
+    },
+    {
+      "name": "verified-mappings",
+      "title": "Verified artwork-to-Scripture mappings",
+      "description": "Recommended default mapping table for public-facing applications.",
+      "path": "data/verified-mappings.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 550018,
+      "schema": {
+        "primaryKey": "mapping_id",
+        "foreignKeys": [{"fields": "artwork_slug", "reference": {"resource": "artworks", "fields": "artwork_slug"}}],
+        "fields": [
+          {"name": "mapping_id", "type": "string", "constraints": {"required": true, "unique": true}},
+          {"name": "artwork_slug", "type": "string", "constraints": {"required": true}},
+          {"name": "book", "type": "string"},
+          {"name": "book_slug", "type": "string", "constraints": {"required": true}},
+          {"name": "chapter", "type": "integer", "constraints": {"required": true, "minimum": 1}},
+          {"name": "verse_start", "type": "integer"},
+          {"name": "verse_end", "type": "integer"},
+          {"name": "reference", "type": "string", "constraints": {"required": true}},
+          {"name": "reference_note", "type": "string"},
+          {"name": "relationship_type", "type": "string", "constraints": {"enum": ["depicts", "thematic"]}},
+          {"name": "relevance_score", "type": "integer", "constraints": {"minimum": 0, "maximum": 100}},
+          {"name": "suppressed", "type": "boolean"},
+          {"name": "review_pass", "type": "string"},
+          {"name": "reviewed_at", "type": "datetime"},
+          {"name": "verification_status", "type": "string", "constraints": {"enum": ["verified"]}}
+        ]
+      }
+    },
+    {
+      "name": "reviewed-mappings",
+      "title": "All reviewed artwork-to-Scripture candidates",
+      "description": "Audit table containing verified, rejected, and below-threshold candidates.",
+      "path": "data/reviewed-mappings.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 1013216
+    },
+    {"name": "artists", "title": "Artists", "path": "data/artists.csv", "format": "csv", "mediatype": "text/csv", "encoding": "utf-8", "bytes": 141454},
+    {"name": "scenes", "title": "Biblical scenes", "path": "data/scenes.csv", "format": "csv", "mediatype": "text/csv", "encoding": "utf-8", "bytes": 1681},
+    {"name": "artwork-scenes", "title": "Artwork-to-scene links", "path": "data/artwork-scenes.csv", "format": "csv", "mediatype": "text/csv", "encoding": "utf-8", "bytes": 168176}
+  ]
+}

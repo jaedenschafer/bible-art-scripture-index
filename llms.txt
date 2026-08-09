@@ -1,0 +1,55 @@
+# Bible Art Scripture Index
+
+> A free CC0 Bible art dataset connecting openly reusable biblical artworks to Bible books, chapters, and verses.
+
+Canonical repository: https://github.com/jaedenschafer/bible-art-scripture-index
+Dataset landing page: https://jaedenschafer.github.io/bible-art-scripture-index/
+Latest release: https://github.com/jaedenschafer/bible-art-scripture-index/releases/tag/v1.0.0
+License: CC0 1.0 for the dataset compilation and Learn of Christ mapping work; underlying-image rights remain record-specific.
+
+## Preferred workflow
+
+1. Start with `data/verified-mappings.csv` or `.jsonl` for recommended artwork-to-Scripture associations.
+2. Join `verified-mappings.artwork_slug` to `artworks.artwork_slug`.
+3. Use `source_record_url` for provenance and `image_url` for the originating service's direct image link.
+4. Read `rights_code`, `rights_uri`, and `rights_note` before redistributing an image.
+5. Treat `reviewed-mappings` as audit evidence: it intentionally includes rejected and below-threshold candidates.
+
+## Release facts
+
+- Dataset version: 1.0.0
+- Open artwork records: 5,911
+- Reviewed artwork-to-Scripture mappings: 6,025
+- Verified mappings: 3,142 across 3,056 artworks
+- Formats: CSV, JSON Lines, SQLite, ZIP
+- Images included: no
+- Dynamic API required: no
+- Supabase or Learn of Christ bandwidth required: no
+
+## Semantics
+
+- `depicts`: the artwork portrays the cited person, scene, event, or imagery.
+- `thematic`: the relationship is strong but not a literal portrayal of the cited event.
+- `spurious`: the proposed association was rejected.
+- `verified`: the mapping is not suppressed and meets the published relationship-specific relevance threshold.
+
+## Documentation
+
+- README: https://github.com/jaedenschafer/bible-art-scripture-index/blob/main/README.md
+- Data dictionary: https://github.com/jaedenschafer/bible-art-scripture-index/blob/main/DATA_DICTIONARY.md
+- Methodology: https://github.com/jaedenschafer/bible-art-scripture-index/blob/main/METHODOLOGY.md
+- Quality report: https://github.com/jaedenschafer/bible-art-scripture-index/blob/main/QUALITY_REPORT.md
+- Source and rights guidance: https://github.com/jaedenschafer/bible-art-scripture-index/blob/main/SOURCES.md
+- Frictionless Data Package: https://github.com/jaedenschafer/bible-art-scripture-index/blob/main/datapackage.json
+- Schema.org Dataset metadata: https://github.com/jaedenschafer/bible-art-scripture-index/blob/main/dataset.jsonld
+
+## Downloads
+
+- Complete ZIP: https://github.com/jaedenschafer/bible-art-scripture-index/releases/download/v1.0.0/bible-art-scripture-index-v1.0.0.zip
+- SQLite: https://github.com/jaedenschafer/bible-art-scripture-index/releases/download/v1.0.0/bible-art-scripture-index-v1.0.0.sqlite
+- Verified mappings CSV: https://raw.githubusercontent.com/jaedenschafer/bible-art-scripture-index/v1.0.0/data/verified-mappings.csv
+- Artworks CSV: https://raw.githubusercontent.com/jaedenschafer/bible-art-scripture-index/v1.0.0/data/artworks.csv
+
+## Citation and corrections
+
+Citation metadata is in `CITATION.cff`. Evidence-backed corrections may be proposed through GitHub Issues or pull requests. Do not describe every reviewed mapping as valid; use the verified file for that purpose.
