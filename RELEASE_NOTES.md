@@ -15,7 +15,6 @@ https://jaedenschafer.github.io/bible-art-scripture-index/
 - CSV, JSONL, SQLite, and a complete ZIP bundle
 - source-record and image links hosted by originating services only
 - machine-readable validation and quality reports
-- Schema.org Dataset, Frictionless Data Package, and `llms.txt` discovery metadata
 
 ## Validation
 
@@ -25,3 +24,7 @@ approved but licensed artworks were excluded.
 
 Use `verified-mappings` by default. See `METHODOLOGY.md` and
 `QUALITY_REPORT.md` for thresholds, limitations, and the correction process.
+
+Repository-level Schema.org Dataset, Frictionless Data Package, and `llms.txt`
+discovery metadata is maintained on `main` and on the public dataset landing
+page.
