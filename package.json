@@ -1,0 +1,19 @@
+{
+  "name": "bible-art-scripture-index",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Open data linking public-domain biblical artworks to scripture passages.",
+  "type": "module",
+  "scripts": {
+    "build:data": "node scripts/build-release.mjs",
+    "build:sqlite": "node scripts/build-sqlite.mjs",
+    "build:dist": "node scripts/build-distribution.mjs",
+    "validate": "node scripts/validate.mjs",
+    "validate:report": "node scripts/validate.mjs --report reports/validation-results.json",
+    "test": "npm run validate"
+  },
+  "license": "CC0-1.0",
+  "engines": {
+    "node": ">=24"
+  }
+}

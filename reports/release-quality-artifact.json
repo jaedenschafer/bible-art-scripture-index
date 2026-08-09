@@ -1,0 +1,179 @@
+{
+  "surface": "report",
+  "manifest": {
+    "version": 1,
+    "surface": "report",
+    "title": "Bible Art Scripture Index — Release Quality Report",
+    "description": "Publication-readiness report for the version 1.0.0 open dataset.",
+    "generatedAt": "2026-08-09T14:00:00-04:00",
+    "sources": [
+      {
+        "id": "release_manifest",
+        "label": "Bible Art Scripture Index v1.0.0 manifest",
+        "href": "https://github.com/jaedenschafer/bible-art-scripture-index/blob/v1.0.0/data/manifest.json",
+        "path": "data/manifest.json",
+        "query": {
+          "description": "Versioned release counts, relationship labels, source hosts, and inclusion rule.",
+          "engine": "versioned JSON snapshot",
+          "language": "JSON",
+          "tables_used": ["manifest"]
+        }
+      },
+      {
+        "id": "validation_report",
+        "label": "Bible Art Scripture Index v1.0.0 validation results",
+        "href": "https://github.com/jaedenschafer/bible-art-scripture-index/blob/v1.0.0/reports/validation-results.json",
+        "path": "reports/validation-results.json",
+        "query": {
+          "description": "Results from deterministic release validation across canonical JSONL and CSV files.",
+          "engine": "Node.js release validator",
+          "language": "JavaScript",
+          "tables_used": ["artworks", "artists", "scenes", "artwork-scenes", "reviewed-mappings", "verified-mappings"]
+        }
+      },
+      {
+        "id": "release_database",
+        "label": "Bible Art Scripture Index v1.0.0 SQLite release",
+        "href": "https://github.com/jaedenschafer/bible-art-scripture-index/releases/download/v1.0.0/bible-art-scripture-index-v1.0.0.sqlite",
+        "path": "bible-art-scripture-index-v1.0.0.sqlite",
+        "query": {
+          "description": "Versioned relational release containing canonical data plus release and validation summary tables.",
+          "engine": "SQLite",
+          "language": "sql",
+          "tables_used": ["release_summary", "validation_checks", "reviewed_mappings"]
+        }
+      }
+    ],
+    "cards": [
+      {
+        "id": "artworks_card",
+        "description": "Approved openly reusable artwork records in the release.",
+        "dataset": "headline_metrics",
+        "metrics": [{"label": "Open artworks", "field": "artworks", "format": "number"}],
+        "sourceId": "release_database",
+        "source": {
+          "id": "release_manifest_headline",
+          "label": "Bible Art Scripture Index v1.0.0 SQLite release",
+          "path": "bible-art-scripture-index-v1.0.0.sqlite",
+          "query": {"description": "Release headline counts.", "sql": "SELECT artworks FROM release_summary WHERE dataset_version = '1.0.0'", "engine": "SQLite", "language": "sql", "tables_used": ["release_summary"]}
+        }
+      },
+      {
+        "id": "verified_card",
+        "description": "Higher-confidence mappings recommended for public-facing use.",
+        "dataset": "headline_metrics",
+        "metrics": [{"label": "Verified mappings", "field": "verified_mappings", "format": "number"}],
+        "sourceId": "release_database",
+        "source": {
+          "id": "release_manifest_verified",
+          "label": "Bible Art Scripture Index v1.0.0 SQLite release",
+          "path": "bible-art-scripture-index-v1.0.0.sqlite",
+          "query": {"description": "Verified release count.", "sql": "SELECT verified_mappings FROM release_summary WHERE dataset_version = '1.0.0'", "engine": "SQLite", "language": "sql", "tables_used": ["release_summary"]}
+        }
+      },
+      {
+        "id": "reviewed_card",
+        "description": "All scored artwork-to-Scripture candidates retained for auditability.",
+        "dataset": "headline_metrics",
+        "metrics": [{"label": "Reviewed mappings", "field": "reviewed_mappings", "format": "number"}],
+        "sourceId": "release_database",
+        "source": {
+          "id": "release_manifest_reviewed",
+          "label": "Bible Art Scripture Index v1.0.0 SQLite release",
+          "path": "bible-art-scripture-index-v1.0.0.sqlite",
+          "query": {"description": "Reviewed release count.", "sql": "SELECT reviewed_mappings FROM release_summary WHERE dataset_version = '1.0.0'", "engine": "SQLite", "language": "sql", "tables_used": ["release_summary"]}
+        }
+      },
+      {
+        "id": "checks_card",
+        "description": "Deterministic release checks passing with no exceptions.",
+        "dataset": "headline_metrics",
+        "metrics": [
+          {"label": "Checks passed", "field": "passed_checks", "format": "number"},
+          {"label": "Checks failed", "field": "failed_checks", "format": "number"}
+        ],
+        "sourceId": "release_database",
+        "source": {
+          "id": "validation_report_headline",
+          "label": "Bible Art Scripture Index v1.0.0 SQLite release",
+          "path": "bible-art-scripture-index-v1.0.0.sqlite",
+          "query": {"description": "Validation status totals.", "sql": "SELECT passed_checks, failed_checks FROM release_summary WHERE dataset_version = '1.0.0'", "engine": "SQLite", "language": "sql", "tables_used": ["release_summary"]}
+        }
+      }
+    ],
+    "charts": [
+      {
+        "id": "relationship_chart",
+        "title": "Reviewed mappings by relationship type",
+        "subtitle": "All 6,025 candidates remain auditable; applications should use the separate verified subset by default.",
+        "type": "bar",
+        "dataset": "relationship_counts",
+        "encodings": {
+          "x": {"field": "relationship", "type": "nominal", "title": "Relationship"},
+          "y": {"field": "count", "type": "quantitative", "title": "Mappings"}
+        },
+        "options": {"orientation": "horizontal"},
+        "sourceId": "release_database",
+        "source": {
+          "id": "release_manifest_relationships",
+          "label": "Bible Art Scripture Index v1.0.0 SQLite release",
+          "path": "bible-art-scripture-index-v1.0.0.sqlite",
+          "query": {"description": "Reviewed mappings grouped by relationship type.", "sql": "SELECT relationship_type AS relationship, COUNT(*) AS count FROM reviewed_mappings GROUP BY relationship_type ORDER BY count DESC", "engine": "SQLite", "language": "sql", "tables_used": ["reviewed_mappings"]}
+        }
+      }
+    ],
+    "tables": [
+      {
+        "id": "validation_table",
+        "title": "Publication gates",
+        "subtitle": "Key release gates from the complete 40-check validation report.",
+        "dataset": "publication_gates",
+        "columns": [
+          {"field": "gate", "label": "Gate", "type": "string"},
+          {"field": "evidence", "label": "Evidence", "type": "string"},
+          {"field": "status", "label": "Status", "type": "string"}
+        ],
+        "defaultSort": {"field": "gate", "direction": "asc"},
+        "sourceId": "release_database",
+        "source": {
+          "id": "validation_report_gates",
+          "label": "Bible Art Scripture Index v1.0.0 SQLite release",
+          "path": "bible-art-scripture-index-v1.0.0.sqlite",
+          "query": {"description": "Selected publication gates from the complete validation result.", "sql": "SELECT gate, evidence, status FROM validation_checks WHERE gate IN ('Published data contains no Supabase, credential, or local-service references', 'Verified mappings fall within the bundled verse-count profile', 'No licensed records are published', 'artworks CSV and JSONL row counts agree', 'Verified file exactly matches the accepted reviewed subset') ORDER BY gate", "engine": "SQLite", "language": "sql", "tables_used": ["validation_checks"]}
+        }
+      }
+    ],
+    "blocks": [
+      {"id": "title", "type": "markdown", "body": "# Bible Art Scripture Index — Release Quality Report"},
+      {"id": "summary", "type": "markdown", "body": "## Executive Summary\n\nVersion 1.0.0 is **publication-ready**: all 40 release checks passed. The snapshot contains **5,911 approved openly reusable artworks**, **6,025 reviewed mappings**, and a conservative **3,142-mapping verified tier**. It has no image binaries, Supabase links, application thumbnails, API keys, or credentials, so public use does not consume Learn of Christ's Supabase bandwidth."},
+      {"id": "metrics", "type": "metric-strip", "cardIds": ["artworks_card", "verified_card", "reviewed_card", "checks_card"]},
+      {"id": "mapping_heading", "type": "markdown", "body": "## The release separates recommended mappings from audit evidence\n\nDirect depictions dominate the reviewed catalog. Rejected and below-threshold candidates are retained in `reviewed-mappings` for transparency, while `verified-mappings` is the recommended public-facing default."},
+      {"id": "relationship_block", "type": "chart", "chartId": "relationship_chart"},
+      {"id": "gates_heading", "type": "markdown", "body": "## Automated publication gates passed without exceptions\n\nValidation covers identity, required values, referential integrity, rights eligibility, source hosts, Scripture bounds, threshold reconstruction, cross-format counts, and leakage prevention."},
+      {"id": "gates_block", "type": "table", "tableId": "validation_table"},
+      {"id": "recommendations", "type": "markdown", "body": "## Recommended Operating Model\n\n- Use `verified-mappings` by default and join to `artworks` on `artwork_slug`.\n- Pin versioned GitHub releases for reproducibility.\n- Keep rejected candidates in the audit tier instead of erasing review history.\n- Require authoritative source links for corrections and rerun validation before every release."},
+      {"id": "questions", "type": "markdown", "body": "## Further Questions\n\n- Which mappings attract evidence-backed disagreement after public release?\n- Which originating services change or retire direct image URLs over time?\n- Should a future release add independent scholarly review labels without replacing the transparent scoring history?"},
+      {"id": "caveats", "type": "markdown", "body": "## Caveats and Assumptions\n\nStructural validation does not prove every interpretive judgment. The verified threshold is a documented publication policy, not a claim of scholarly consensus. Verse numbering can vary, especially in deuterocanonical texts. The dataset's CC0 dedication does not alter rights in underlying images, and external source URLs may change after publication."}
+    ]
+  },
+  "snapshot": {
+    "version": 1,
+    "status": "ready",
+    "generatedAt": "2026-08-09T14:00:00-04:00",
+    "datasets": {
+      "headline_metrics": [{"artworks": 5911, "verified_mappings": 3142, "reviewed_mappings": 6025, "passed_checks": 40, "failed_checks": 0}],
+      "relationship_counts": [
+        {"relationship": "Depicts", "count": 3146},
+        {"relationship": "Spurious", "count": 2047},
+        {"relationship": "Thematic", "count": 832}
+      ],
+      "publication_gates": [
+        {"gate": "All automated checks", "evidence": "40 passed; 0 failed", "status": "Passed"},
+        {"gate": "Supabase, credential, and local-service leakage", "evidence": "0 publishable files matched", "status": "Passed"},
+        {"gate": "Verified Scripture bounds", "evidence": "3,142 of 3,142 within profile", "status": "Passed"},
+        {"gate": "Rights filtering", "evidence": "82 approved licensed artworks excluded", "status": "Passed"},
+        {"gate": "CSV and JSONL agreement", "evidence": "All six table pairs agree", "status": "Passed"}
+      ]
+    }
+  }
+}

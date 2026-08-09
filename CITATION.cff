@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite the versioned GitHub release."
+title: "Bible Art Scripture Index"
+type: dataset
+authors:
+  - family-names: "Schafer"
+    given-names: "Jaeden"
+publisher: "Learn of Christ"
+repository-code: "https://github.com/jaedenschafer/bible-art-scripture-index"
+url: "https://learnofchrist.com/art"
+license: CC0-1.0
+version: 1.0.0
+date-released: 2026-08-09
+keywords:
+  - Bible
+  - Christian art
+  - public domain
+  - scripture
+  - cultural heritage

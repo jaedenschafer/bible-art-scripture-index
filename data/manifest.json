@@ -1,0 +1,73 @@
+{
+  "name": "Bible Art Scripture Index",
+  "dataset_version": "1.0.0",
+  "generated_at": "2026-08-09T17:51:53.167Z",
+  "source_snapshot": "Learn of Christ art catalog",
+  "canonical_formats": [
+    "jsonl",
+    "csv"
+  ],
+  "image_files_included": false,
+  "application_hosted_thumbnails_included": false,
+  "counts": {
+    "artworks": 5911,
+    "artists": 1326,
+    "scenes": 30,
+    "artwork_scene_links": 5884,
+    "reviewed_mappings": 6025,
+    "verified_mappings": 3142,
+    "artworks_with_verified_mappings": 3056,
+    "excluded_approved_licensed_artworks": 82
+  },
+  "mapping_relationships": {
+    "depicts": 3146,
+    "spurious": 2047,
+    "thematic": 832
+  },
+  "verification_statuses": {
+    "verified": 3142,
+    "rejected": 2047,
+    "reviewed_below_threshold": 836
+  },
+  "sources": {
+    "met_openaccess": 4692,
+    "schnorr": 212,
+    "dore": 172,
+    "tissot": 160,
+    "gap_fill": 135,
+    "rijksmuseum": 95,
+    "durer": 71,
+    "rembrandt": 61,
+    "duccio": 56,
+    "giotto": 38,
+    "caravaggio": 30,
+    "fra-angelico": 30,
+    "blake": 29,
+    "bloch": 27,
+    "rubens": 20,
+    "raphael": 19,
+    "michelangelo": 14,
+    "bouguereau": 13,
+    "rublev": 12,
+    "theophanes": 8,
+    "hofmann": 7,
+    "gospel_art_book": 5,
+    "plockhorst": 5
+  },
+  "source_hosts": {
+    "www.metmuseum.org": 4692,
+    "commons.wikimedia.org": 1119,
+    "www.rijksmuseum.nl": 94,
+    "www.churchofjesuschrist.org": 5,
+    "iiif.micr.io": 1
+  },
+  "image_hosts": {
+    "images.metmuseum.org": 4692,
+    "commons.wikimedia.org": 1119,
+    "iiif.micr.io": 95,
+    "www.churchofjesuschrist.org": 5
+  },
+  "verified_inclusion_rule": "not suppressed and either relationship_type='depicts' with relevance>=55 or relationship_type='thematic' with relevance>=65",
+  "dataset_license": "CC0-1.0",
+  "code_license": "MIT"
+}

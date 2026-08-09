@@ -1,0 +1,34 @@
+{
+  "generated_at": "2026-08-09T17:51:53.167Z",
+  "dataset_version": "1.0.0",
+  "dataset_grain": {
+    "artworks": "one row per approved openly reusable artwork",
+    "reviewed_mappings": "one row per reviewed artwork-to-scripture association",
+    "verified_mappings": "the accepted subset of reviewed mappings"
+  },
+  "checks": {
+    "required_fields": "enforced by build and validation scripts",
+    "uniqueness": "artwork, artist, scene, mapping, source/external-id, and join keys",
+    "referential_integrity": "artworks-to-artists, mappings-to-artworks, and artwork-scenes",
+    "rights_filter": "approved records with open rights only; licensed rows excluded",
+    "url_policy": "source-service URLs only; Supabase hosts forbidden",
+    "scripture_shape": "positive chapters/verses and non-reversed verse ranges",
+    "scripture_bounds": "verified mappings must fall within reference/verse-counts.json; reviewed exceptions carry a reference note",
+    "semantic_thresholds": "not suppressed and either relationship_type='depicts' with relevance>=55 or relationship_type='thematic' with relevance>=65"
+  },
+  "findings": {
+    "source_artworks": 6233,
+    "approved_open_artworks": 5911,
+    "approved_licensed_artworks_excluded": 82,
+    "reviewed_mappings": 6025,
+    "verified_mappings": 3142,
+    "rejected_or_below_threshold_mappings": 2883,
+    "application_hosted_urls_in_release": 0
+  },
+  "caveats": [
+    "Semantic mappings remain open to evidence-backed correction.",
+    "Verse numbering can vary across Bible traditions, especially in deuterocanonical books.",
+    "External services can move or replace URLs after a release is published.",
+    "The dataset license does not change the rights status of an underlying image."
+  ]
+}

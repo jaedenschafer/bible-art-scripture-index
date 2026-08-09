@@ -1,0 +1,259 @@
+{
+  "dataset_version": "1.0.0",
+  "validated_at": "2026-08-09T17:54:17.896Z",
+  "status": "passed",
+  "check_count": 40,
+  "passed_count": 40,
+  "failed_count": 0,
+  "counts": {
+    "artworks": 5911,
+    "artists": 1326,
+    "scenes": 30,
+    "artwork_scene_links": 5884,
+    "reviewed_mappings": 6025,
+    "verified_mappings": 3142,
+    "artworks_with_verified_mappings": 3056
+  },
+  "checks": [
+    {
+      "name": "Artwork slugs are unique",
+      "passed": true,
+      "evidence": []
+    },
+    {
+      "name": "Source/external-id pairs are unique",
+      "passed": true,
+      "evidence": []
+    },
+    {
+      "name": "Artist slugs are unique",
+      "passed": true,
+      "evidence": []
+    },
+    {
+      "name": "Scene slugs are unique",
+      "passed": true,
+      "evidence": []
+    },
+    {
+      "name": "Artwork-scene joins are unique",
+      "passed": true,
+      "evidence": []
+    },
+    {
+      "name": "Reviewed mapping IDs are unique",
+      "passed": true,
+      "evidence": []
+    },
+    {
+      "name": "Verified mapping IDs are unique",
+      "passed": true,
+      "evidence": []
+    },
+    {
+      "name": "Artwork required fields are populated",
+      "passed": true,
+      "evidence": []
+    },
+    {
+      "name": "Mapping required fields are populated",
+      "passed": true,
+      "evidence": []
+    },
+    {
+      "name": "Artwork artist foreign keys resolve",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Reviewed mapping artwork foreign keys resolve",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Verified mapping artwork foreign keys resolve",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Artwork-scene foreign keys resolve",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Relationship labels are valid",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Verification statuses are valid",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Relevance scores are valid",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Scripture ranges are structurally valid",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Verified mappings fall within the bundled verse-count profile",
+      "passed": true,
+      "evidence": []
+    },
+    {
+      "name": "Reviewed reference-profile exceptions are explicitly noted",
+      "passed": true,
+      "evidence": []
+    },
+    {
+      "name": "Verified mappings meet the published threshold",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Verified file exactly matches the accepted reviewed subset",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Source hosts are on the release allowlist",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Image hosts are on the release allowlist",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "No application thumbnail fields are published",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "No licensed records are published",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Rights URIs use HTTPS",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Published data contains no Supabase, credential, or local-service references",
+      "passed": true,
+      "evidence": []
+    },
+    {
+      "name": "artworks CSV and JSONL row counts agree",
+      "passed": true,
+      "evidence": {
+        "csv": 5911,
+        "jsonl": 5911
+      }
+    },
+    {
+      "name": "artists CSV and JSONL row counts agree",
+      "passed": true,
+      "evidence": {
+        "csv": 1326,
+        "jsonl": 1326
+      }
+    },
+    {
+      "name": "scenes CSV and JSONL row counts agree",
+      "passed": true,
+      "evidence": {
+        "csv": 30,
+        "jsonl": 30
+      }
+    },
+    {
+      "name": "artwork-scenes CSV and JSONL row counts agree",
+      "passed": true,
+      "evidence": {
+        "csv": 5884,
+        "jsonl": 5884
+      }
+    },
+    {
+      "name": "reviewed-mappings CSV and JSONL row counts agree",
+      "passed": true,
+      "evidence": {
+        "csv": 6025,
+        "jsonl": 6025
+      }
+    },
+    {
+      "name": "verified-mappings CSV and JSONL row counts agree",
+      "passed": true,
+      "evidence": {
+        "csv": 3142,
+        "jsonl": 3142
+      }
+    },
+    {
+      "name": "Manifest count artworks is current",
+      "passed": true,
+      "evidence": {
+        "manifest": 5911,
+        "actual": 5911
+      }
+    },
+    {
+      "name": "Manifest count artists is current",
+      "passed": true,
+      "evidence": {
+        "manifest": 1326,
+        "actual": 1326
+      }
+    },
+    {
+      "name": "Manifest count scenes is current",
+      "passed": true,
+      "evidence": {
+        "manifest": 30,
+        "actual": 30
+      }
+    },
+    {
+      "name": "Manifest count artwork_scene_links is current",
+      "passed": true,
+      "evidence": {
+        "manifest": 5884,
+        "actual": 5884
+      }
+    },
+    {
+      "name": "Manifest count reviewed_mappings is current",
+      "passed": true,
+      "evidence": {
+        "manifest": 6025,
+        "actual": 6025
+      }
+    },
+    {
+      "name": "Manifest count verified_mappings is current",
+      "passed": true,
+      "evidence": {
+        "manifest": 3142,
+        "actual": 3142
+      }
+    },
+    {
+      "name": "Manifest count artworks_with_verified_mappings is current",
+      "passed": true,
+      "evidence": {
+        "manifest": 3056,
+        "actual": 3056
+      }
+    }
+  ],
+  "failures": []
+}
