@@ -20,6 +20,7 @@ const html = read('docs/index.html');
 const llms = read('llms.txt');
 const robots = read('docs/robots.txt');
 const sitemap = read('docs/sitemap.xml');
+const indexNowKey = read('docs/indexnow-key.txt').trim();
 const embeddedMatch = html.match(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/i);
 
 check('Landing page has one parseable JSON-LD block', Boolean(embeddedMatch));
@@ -85,6 +86,12 @@ check('LLM guide states that no dynamic API is needed', llms.includes('Dynamic A
 check('Robots file allows crawling', robots.includes('Allow: /'));
 check('Robots file declares the sitemap', robots.includes('Sitemap: https://jaedenschafer.github.io/bible-art-scripture-index/sitemap.xml'));
 check('Sitemap contains the canonical landing page', sitemap.includes(`<loc>${dataset.url}</loc>`));
+check('IndexNow ownership key has the required format', /^[A-Za-z0-9-]{8,128}$/.test(indexNowKey));
+check(
+  'IndexNow workflow targets the canonical landing page and hosted key',
+  read('.github/workflows/notify-indexnow.yml').includes(`url=${dataset.url}`) &&
+    read('.github/workflows/notify-indexnow.yml').includes(`${dataset.url}indexnow-key.txt`),
+);
 
 const forbiddenHost = /https?:\/\/[^\s"']*supabase\.(?:co|in)/i;
 const discoveryFiles = [

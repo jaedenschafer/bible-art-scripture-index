@@ -1,0 +1,25 @@
+name: Notify IndexNow
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "docs/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Notify participating search engines
+        run: |
+          indexnow_key=$(tr -d '\r\n' < docs/indexnow-key.txt)
+          curl --fail-with-body --get 'https://api.indexnow.org/indexnow' \
+            --data-urlencode 'url=https://jaedenschafer.github.io/bible-art-scripture-index/' \
+            --data-urlencode "key=${indexnow_key}" \
+            --data-urlencode 'keyLocation=https://jaedenschafer.github.io/bible-art-scripture-index/indexnow-key.txt'
